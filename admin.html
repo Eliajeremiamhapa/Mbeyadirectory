@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mbeya Directory | Admin Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        .scale-in { animation: scaleIn 0.2s ease-out; }
+        @keyframes scaleIn { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        .active-nav { @apply bg-emerald-600 text-white shadow-lg shadow-emerald-200; }
+    </style>
+</head>
+<body>
+
+<div id="login-overlay" class="fixed inset-0 bg-slate-900 flex items-center justify-center z-[5000]">
+    <div class="bg-white p-8 rounded-2xl shadow-2xl w-full max-w-md">
+        <div class="text-center mb-8">
+            <h2 class="text-3xl font-bold text-slate-800">Admin Login</h2>
+            <p class="text-slate-500 mt-2">Ingia kusimamia database ya Mbeya</p>
+        </div>
+        <div class="space-y-4">
+            <input type="text" id="username" placeholder="Username" class="w-full p-4 border rounded-xl outline-none focus:ring-2 focus:ring-emerald-500">
+            <input type="password" id="password" placeholder="Password" class="w-full p-4 border rounded-xl outline-none focus:ring-2 focus:ring-emerald-500">
+            <button onclick="handleLogin()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-4 rounded-xl transition shadow-lg">INGIA</button>
+        </div>
+    </div>
+</div>
+
+<div id="dashboard-content" class="hidden min-h-screen flex">
+    
+    <aside class="w-64 bg-slate-900 text-slate-300 hidden md:flex flex-col">
+        <div class="p-6">
+            <h1 class="text-white text-xl font-bold flex items-center gap-2">
+                <i class="fa-solid fa-gears text-emerald-500"></i> MBEYA ADMIN
+            </h1>
+        </div>
+        <nav class="mt-6 px-4 space-y-2 flex-1">
+            <button onclick="switchTab('business')" id="nav-biz" class="w-full flex items-center gap-3 p-3 active-nav rounded-lg transition text-left">
+                <i class="fa-solid fa-briefcase"></i> Biashara
+            </button>
+            <button onclick="switchTab('users')" id="nav-users" class="w-full flex items-center gap-3 p-3 hover:bg-slate-800 rounded-lg transition text-left">
+                <i class="fa-solid fa-users"></i> Watumiaji
+            </button>
+            <button onclick="switchTab('ads')" id="nav-ads" class="w-full flex items-center gap-3 p-3 hover:bg-slate-800 rounded-lg transition text-left">
+                <i class="fa-solid fa-rectangle-ad"></i> Matangazo (Ads)
+            </button>
+            <button onclick="openSettingsModal()" class="w-full flex items-center gap-3 p-3 hover:bg-slate-800 rounded-lg transition text-left">
+                <i class="fa-solid fa-user-shield"></i> Admin Settings
+            </button>
+            <a href="/" class="flex items-center gap-3 p-3 hover:bg-slate-800 rounded-lg transition"><i class="fa-solid fa-globe"></i> View Site</a>
+        </nav>
+        <div class="p-4 border-t border-slate-800">
+            <button onclick="logout()" class="w-full flex items-center gap-3 p-3 hover:bg-red-900/30 text-red-400 rounded-lg transition"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+        </div>
+    </aside>
+
+    <main class="flex-1 p-6 md:p-10 overflow-y-auto">
+        
+        <div id="tab-business">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-2xl font-bold text-slate-800">Usimamizi wa Biashara</h2>
+                <button onclick="prepareAdd()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-3 rounded-xl font-bold flex items-center gap-2 transition shadow-md">
+                    <i class="fa-solid fa-plus"></i> Ongeza Mpya
+                </button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-4">
+                    <div class="h-12 w-12 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center text-xl"><i class="fa-solid fa-briefcase"></i></div>
+                    <div><p class="text-slate-500 text-sm">Jumla ya Biashara</p><h3 id="total-count" class="text-2xl font-bold">0</h3></div>
+                </div>
+            </div>
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                <table class="w-full text-left">
+                    <thead class="bg-slate-50 border-b border-slate-100 text-slate-600 uppercase text-xs font-bold">
+                        <tr>
+                            <th class="p-4">Biashara</th>
+                            <th class="p-4">Kundi</th>
+                            <th class="p-4">Eneo</th>
+                            <th class="p-4">Mawasiliano</th>
+                            <th class="p-4 text-center">Vitendo</th>
+                        </tr>
+                    </thead>
+                    <tbody id="business-table-body" class="divide-y divide-slate-100 text-slate-700"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="tab-users" class="hidden">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-2xl font-bold text-slate-800">Watumiaji Waliojiunga</h2>
+            </div>
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                <table class="w-full text-left">
+                    <thead class="bg-slate-50 border-b border-slate-100 text-slate-600 uppercase text-xs font-bold">
+                        <tr>
+                            <th class="p-4">Jina Kamili</th>
+                            <th class="p-4">Email</th>
+                            <th class="p-4">Simu</th>
+                            <th class="p-4">Eneo</th>
+                            <th class="p-4 text-center">Vitendo</th>
+                        </tr>
+                    </thead>
+                    <tbody id="users-table-body" class="divide-y divide-slate-100 text-slate-700"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="tab-ads" class="hidden">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-2xl font-bold text-slate-800">Usimamizi wa Matangazo (Home Ads)</h2>
+                <button onclick="openAdModal()" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-xl font-bold flex items-center gap-2 transition shadow-md">
+                    <i class="fa-solid fa-cloud-arrow-up"></i> Pakia Tangazo Mpya
+                </button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-4">
+                    <div class="h-12 w-12 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center text-xl"><i class="fa-solid fa-images"></i></div>
+                    <div><p class="text-slate-500 text-sm">Matangazo Yaliyopo</p><h3 id="ads-count" class="text-2xl font-bold">0</h3></div>
+                </div>
+            </div>
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                <table class="w-full text-left">
+                    <thead class="bg-slate-50 border-b border-slate-100 text-slate-600 uppercase text-xs font-bold">
+                        <tr>
+                            <th class="p-4">Kuhusu</th>
+                            <th class="p-4">Aina</th>
+                            <th class="p-4">Preview</th>
+                            <th class="p-4 text-center">Vitendo</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ads-table-body" class="divide-y divide-slate-100 text-slate-700"></tbody>
+                </table>
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<div id="add-modal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-[3000]">
+    <div class="bg-white p-8 rounded-2xl w-full max-w-2xl shadow-2xl scale-in">
+        <h3 id="modal-title" class="text-xl font-bold mb-6">Sajili Biashara Mpya</h3>
+        <form id="add-form" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="col-span-2 md:col-span-1">
+                <label class="block text-sm font-bold mb-2 text-slate-600">Jina la Biashara</label>
+                <input type="text" id="form-name" required class="w-full p-3 border rounded-lg outline-none focus:border-emerald-500">
+            </div>
+            <div class="col-span-2 md:col-span-1">
+                <label class="block text-sm font-bold mb-2 text-slate-600">Aina (Category)</label>
+                <input type="text" id="form-category" placeholder="mf: Fundi Simu" required class="w-full p-3 border rounded-lg outline-none focus:border-emerald-500">
+            </div>
+            <div>
+                <label class="block text-sm font-bold mb-2 text-slate-600">Namba ya Simu</label>
+                <input type="text" id="form-phone" required class="w-full p-3 border rounded-lg outline-none focus:border-emerald-500">
+            </div>
+            <div>
+                <label class="block text-sm font-bold mb-2 text-slate-600">Eneo (Location)</label>
+                <input type="text" id="form-location" required class="w-full p-3 border rounded-lg outline-none focus:border-emerald-500">
+            </div>
+            <div class="col-span-2">
+                <label class="block text-sm font-bold mb-2 text-slate-600">Maelezo Mafupi</label>
+                <textarea id="form-desc" rows="3" class="w-full p-3 border rounded-lg outline-none focus:border-emerald-500"></textarea>
+            </div>
+            <div class="col-span-2 flex justify-end gap-3 mt-4">
+                <button type="button" onclick="closeModal()" class="px-6 py-2 text-slate-600 font-bold">Ghairi</button>
+                <button type="submit" id="submit-btn" class="px-8 py-2 bg-emerald-600 text-white font-bold rounded-lg shadow-lg">Hifadhi</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="ad-modal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-[3000]">
+    <div class="bg-white p-8 rounded-2xl w-full max-w-lg shadow-2xl scale-in">
+        <h3 class="text-xl font-bold mb-6">Pakia Tangazo (Image/Video)</h3>
+        <form id="ad-form" class="space-y-4">
+            <div>
+                <label class="block text-sm font-bold mb-2 text-slate-600">Kichwa cha Tangazo</label>
+                <input type="text" id="ad-title" required class="w-full p-3 border rounded-lg outline-none focus:border-blue-500">
+            </div>
+            <div>
+                <label class="block text-sm font-bold mb-2 text-slate-600">Chagua File (Image au MP4)</label>
+                <input type="file" id="ad-file" accept="image/*,video/mp4" required class="w-full p-2 border border-dashed rounded-lg">
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-bold mb-2 text-slate-600">Aina ya File</label>
+                    <select id="ad-type" class="w-full p-3 border rounded-lg outline-none">
+                        <option value="image">Picha (Image)</option>
+                        <option value="video">Video Fupi</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-bold mb-2 text-slate-600">WhatsApp Link (Optional)</label>
+                    <input type="text" id="ad-link" placeholder="wa.me/255..." class="w-full p-3 border rounded-lg outline-none">
+                </div>
+            </div>
+            <div class="flex justify-end gap-3 mt-6">
+                <button type="button" onclick="closeAdModal()" class="px-6 py-2 text-slate-600 font-bold">Ghairi</button>
+                <button type="submit" class="px-8 py-2 bg-blue-600 text-white font-bold rounded-lg">Anza Kupakia</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="settings-modal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-[4000]">
+    <div class="bg-white p-8 rounded-2xl w-full max-w-md shadow-2xl scale-in">
+        <h3 class="text-xl font-bold mb-6 flex items-center gap-2"><i class="fa-solid fa-lock text-emerald-600"></i> Badili Sifa za Kuingia</h3>
+        <form id="settings-form" class="space-y-4">
+            <div>
+                <label class="block text-sm font-bold mb-2 text-slate-600">Username Mpya</label>
+                <input type="text" id="new-username" required class="w-full p-3 border rounded-lg outline-none focus:border-emerald-500">
+            </div>
+            <div>
+                <label class="block text-sm font-bold mb-2 text-slate-600">Password Mpya</label>
+                <input type="password" id="new-password" required class="w-full p-3 border rounded-lg outline-none focus:border-emerald-500">
+            </div>
+            <div class="flex justify-end gap-3 mt-6">
+                <button type="button" onclick="closeSettingsModal()" class="px-6 py-2 text-slate-600 font-bold">Funga</button>
+                <button type="submit" class="px-8 py-2 bg-slate-800 text-white font-bold rounded-lg">Sasisha</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    const loginOverlay = document.getElementById('login-overlay');
+    const dashboardContent = document.getElementById('dashboard-content');
+    const addModal = document.getElementById('add-modal');
+    const adModal = document.getElementById('ad-modal');
+    const settingsModal = document.getElementById('settings-modal');
+    let currentEditId = null;
+
+    // 1. AUTH LOGIC
+    async function handleLogin() {
+        const u = document.getElementById('username').value;
+        const p = document.getElementById('password').value;
+        const res = await fetch('/api/login', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({username: u, password: p})
+        });
+        if(res.ok) {
+            localStorage.setItem('isAdmin', 'true');
+            initDashboard();
+        } else {
+            alert('Username au Password imekosewa!');
+        }
+    }
+
+    function initDashboard() {
+        loginOverlay.style.display = 'none';
+        dashboardContent.classList.remove('hidden');
+        loadBusinesses();
+        loadUsers();
+        loadAds();
+    }
+
+    function logout() {
+        localStorage.removeItem('isAdmin');
+        window.location.reload();
+    }
+
+    if(localStorage.getItem('isAdmin') === 'true') initDashboard();
+
+    // 2. TAB SWITCHING
+    function switchTab(tab) {
+        // Ficha zote
+        document.getElementById('tab-business').classList.add('hidden');
+        document.getElementById('tab-users').classList.add('hidden');
+        document.getElementById('tab-ads').classList.add('hidden');
+        
+        // Remove active styles
+        document.getElementById('nav-biz').classList.remove('active-nav', 'bg-emerald-600', 'text-white');
+        document.getElementById('nav-users').classList.remove('active-nav', 'bg-emerald-600', 'text-white');
+        document.getElementById('nav-ads').classList.remove('active-nav', 'bg-emerald-600', 'text-white');
+
+        if(tab === 'business') {
+            document.getElementById('tab-business').classList.remove('hidden');
+            document.getElementById('nav-biz').classList.add('active-nav');
+            loadBusinesses();
+        } else if(tab === 'users') {
+            document.getElementById('tab-users').classList.remove('hidden');
+            document.getElementById('nav-users').classList.add('active-nav');
+            loadUsers();
+        } else if(tab === 'ads') {
+            document.getElementById('tab-ads').classList.remove('hidden');
+            document.getElementById('nav-ads').classList.add('active-nav');
+            loadAds();
+        }
+    }
+
+    // 3. BUSINESS LOGIC
+    async function loadBusinesses() {
+        const res = await fetch('/api/businesses');
+        const data = await res.json();
+        document.getElementById('total-count').innerText = data.length;
+        const tbody = document.getElementById('business-table-body');
+        tbody.innerHTML = data.map(b => `
+            <tr class="hover:bg-slate-50 transition">
+                <td class="p-4 font-semibold text-slate-800">${b.business_name}</td>
+                <td class="p-4"><span class="px-3 py-1 bg-emerald-100 text-emerald-700 rounded-full text-xs font-bold">${b.category || 'Biashara'}</span></td>
+                <td class="p-4">${b.location}</td>
+                <td class="p-4 text-sm">${b.phone_number}</td>
+                <td class="p-4 text-center flex justify-center gap-3">
+                    <button onclick='editBiz(${JSON.stringify(b)})' class="text-emerald-500 hover:text-emerald-700 transition text-lg">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                    </button>
+                    <button onclick="deleteBiz(${b.id})" class="text-red-400 hover:text-red-600 transition text-lg">
+                        <i class="fa-solid fa-trash-can"></i>
+                    </button>
+                </td>
+            </tr>
+        `).join('');
+    }
+
+    // 4. USER LOGIC
+    async function loadUsers() {
+        try {
+            const res = await fetch('/api/users');
+            const data = await res.json();
+            const tbody = document.getElementById('users-table-body');
+            tbody.innerHTML = data.map(u => `
+                <tr class="hover:bg-slate-50 transition">
+                    <td class="p-4 font-semibold text-slate-800">${u.full_name}</td>
+                    <td class="p-4 text-sm">${u.email}</td>
+                    <td class="p-4 text-sm">${u.phone_number}</td>
+                    <td class="p-4">${u.location}</td>
+                    <td class="p-4 text-center">
+                        <button onclick="deleteUser(${u.id})" class="text-red-400 hover:text-red-600 transition text-lg">
+                            <i class="fa-solid fa-user-minus"></i>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        } catch (err) { console.error("Error loading users", err); }
+    }
+
+    async function deleteUser(id) {
+        if(confirm('Je, una uhakika unataka kumfuta mtumiaji huyu?')) {
+            const res = await fetch(`/api/users/${id}`, { method: 'DELETE' });
+            if(res.ok) loadUsers();
+        }
+    }
+
+    // 5. MPYA: ADS LOGIC
+    async function loadAds() {
+        const res = await fetch('/api/ads');
+        const data = await res.json();
+        document.getElementById('ads-count').innerText = data.length;
+        const tbody = document.getElementById('ads-table-body');
+        tbody.innerHTML = data.map(ad => `
+            <tr class="hover:bg-slate-50 transition">
+                <td class="p-4">
+                    <div class="font-bold text-slate-800">${ad.title}</div>
+                    <div class="text-xs text-slate-400">${ad.description || ''}</div>
+                </td>
+                <td class="p-4 uppercase text-xs font-bold">${ad.file_type}</td>
+                <td class="p-4">
+                    ${ad.file_type === 'image' 
+                        ? `<img src="${ad.file_path}" class="h-12 w-20 object-cover rounded shadow-sm">`
+                        : `<div class="h-12 w-20 bg-slate-200 rounded flex items-center justify-center text-xs text-slate-500"><i class="fa-solid fa-video mr-1"></i> MP4</div>`
+                    }
+                </td>
+                <td class="p-4 text-center">
+                    <button onclick="deleteAd(${ad.id})" class="text-red-400 hover:text-red-600 transition text-lg">
+                        <i class="fa-solid fa-trash-can"></i>
+                    </button>
+                </td>
+            </tr>
+        `).join('');
+    }
+
+    document.getElementById('ad-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const formData = new FormData();
+        formData.append('title', document.getElementById('ad-title').value);
+        formData.append('file', document.getElementById('ad-file').files[0]);
+        formData.append('file_type', document.getElementById('ad-type').value);
+        formData.append('link', document.getElementById('ad-link').value);
+
+        const btn = e.target.querySelector('button[type="submit"]');
+        btn.innerText = "Inapakia...";
+        btn.disabled = true;
+
+        const res = await fetch('/api/ads', {
+            method: 'POST',
+            body: formData
+        });
+
+        if(res.ok) {
+            closeAdModal();
+            loadAds();
+            alert("Tangazo limepakiwa!");
+        } else {
+            alert("Imeshindikana kupakia tangazo.");
+        }
+        btn.innerText = "Anza Kupakia";
+        btn.disabled = false;
+    });
+
+    async function deleteAd(id) {
+        if(confirm('Futa tangazo hili?')) {
+            await fetch(`/api/ads/${id}`, { method: 'DELETE' });
+            loadAds();
+        }
+    }
+
+    // Business Helpers
+    function prepareAdd() {
+        currentEditId = null;
+        document.getElementById('add-form').reset();
+        document.getElementById('modal-title').innerText = "Sajili Biashara Mpya";
+        document.getElementById('submit-btn').innerText = "Hifadhi";
+        openModal();
+    }
+
+    function editBiz(biz) {
+        currentEditId = biz.id;
+        document.getElementById('form-name').value = biz.business_name;
+        document.getElementById('form-category').value = biz.category;
+        document.getElementById('form-phone').value = biz.phone_number;
+        document.getElementById('form-location').value = biz.location;
+        document.getElementById('form-desc').value = biz.description;
+        document.getElementById('modal-title').innerText = "Hariri Biashara";
+        document.getElementById('submit-btn').innerText = "Sasisha";
+        openModal();
+    }
+
+    document.getElementById('add-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const payload = {
+            name: document.getElementById('form-name').value,
+            category: document.getElementById('form-category').value,
+            phone: document.getElementById('form-phone').value,
+            location: document.getElementById('form-location').value,
+            description: document.getElementById('form-desc').value
+        };
+        const method = currentEditId ? 'PUT' : 'POST';
+        const url = currentEditId ? `/api/businesses/${currentEditId}` : '/api/businesses';
+        const res = await fetch(url, {
+            method: method,
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
+        if(res.ok) { closeModal(); loadBusinesses(); }
+    });
+
+    async function deleteBiz(id) {
+        if(confirm('Futa biashara hii kabisa?')) {
+            await fetch(`/api/businesses/${id}`, { method: 'DELETE' });
+            loadBusinesses();
+        }
+    }
+
+    // Settings
+    document.getElementById('settings-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const res = await fetch('/api/admin/update-auth', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({newUsername: document.getElementById('new-username').value, newPassword: document.getElementById('new-password').value})
+        });
+        if(res.ok) { alert('Imesasishwa!'); logout(); }
+    });
+
+    function openModal() { addModal.style.display = 'flex'; }
+    function closeModal() { addModal.style.display = 'none'; currentEditId = null; }
+    function openAdModal() { adModal.style.display = 'flex'; }
+    function closeAdModal() { adModal.style.display = 'none'; document.getElementById('ad-form').reset(); }
+    function openSettingsModal() { settingsModal.style.display = 'flex'; }
+    function closeSettingsModal() { settingsModal.style.display = 'none'; }
+</script>
+</body>
+</html>

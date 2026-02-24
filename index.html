@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mbeya Directory | AI Smart Guide</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1b5e20; /* Mbeya Green */
+            --primary-dark: #0f3d14;
+            --accent: #ffc107;
+            --bg: #ffffff;
+            --secondary-bg: #f8fafc;
+            --text-main: #0f172a;
+            --text-light: #64748b;
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(0,0,0,0.08);
+            --footer-bg: #0f172a;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Full Screen Header */
+        header {
+            padding: 1.2rem 5%;
+            background: rgba(255, 255, 255, 0.95);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+        }
+
+        .logo-section h1 {
+            font-size: 1.6rem;
+            color: var(--primary);
+            font-weight: 800;
+            letter-spacing: -1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: 0.3s;
+        }
+
+        /* Hero Section - UPDATED with your image */
+        .hero {
+            position: relative;
+            height: 550px;
+            background: linear-gradient(rgba(15, 23, 42, 0.6), rgba(15, 23, 42, 0.6)), 
+                        url('/hero.jpg'); /* Hapa tumeweka picha yako ya ndani */
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero h2 { font-size: 3.5rem; margin-bottom: 1rem; font-weight: 800; letter-spacing: -1px; }
+        .hero p { font-size: 1.25rem; margin-bottom: 2.5rem; opacity: 0.95; max-width: 700px; }
+
+        .search-container {
+            width: 100%;
+            max-width: 750px;
+            background: white;
+            padding: 10px;
+            border-radius: 60px;
+            display: flex;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .search-container input {
+            flex: 1;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            outline: none;
+            border-radius: 60px;
+            font-family: inherit;
+        }
+
+        .search-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0 35px;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .search-btn:hover { background: var(--primary-dark); transform: scale(1.02); }
+
+        /* MODIFICATION: Ads Section Styles */
+        .ads-section {
+            max-width: 1200px;
+            margin: 0 auto 4rem;
+            padding: 0 5%;
+        }
+        .ads-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        .ad-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border: 1px solid #f1f5f9;
+            transition: 0.3s ease;
+        }
+        .ad-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+        .ad-media { width: 100%; height: 200px; object-fit: cover; background: #eee; }
+        .ad-content { padding: 20px; }
+        .ad-tag { 
+            background: #fef3c7; color: #92400e; 
+            padding: 4px 12px; border-radius: 50px; 
+            font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
+        }
+        .ad-title { font-weight: 700; margin-top: 10px; font-size: 1.1rem; color: var(--text-main); }
+        .ad-btn { 
+            display: inline-block; margin-top: 15px; width: 100%; 
+            text-align: center; padding: 10px; background: #2563eb; 
+            color: white; text-decoration: none; border-radius: 10px; font-weight: 600;
+        }
+
+        /* Categories Section */
+        .section-title { text-align: center; margin: 4rem 0 2rem; font-size: 2rem; font-weight: 800; color: var(--text-main); }
+        
+        .categories-container {
+            max-width: 1200px;
+            margin: 0 auto 4rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 25px;
+            padding: 0 5%;
+        }
+
+        .cat-card {
+            background: var(--white);
+            border: 1px solid #f1f5f9;
+            padding: 30px 20px;
+            border-radius: 20px;
+            display: flex;
+            box-direction: column;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+
+        .cat-card:hover {
+            border-color: var(--primary);
+            box-shadow: var(--shadow);
+            transform: translateY(-10px);
+        }
+
+        .cat-card i { font-size: 2.2rem; color: var(--primary); }
+        .cat-card span { font-weight: 700; font-size: 1rem; color: var(--text-main); }
+
+        /* AI Interaction Area */
+        .chat-section {
+            max-width: 900px;
+            margin: 0 auto 6rem;
+            background: var(--secondary-bg);
+            border-radius: 30px;
+            overflow: hidden;
+            display: none;
+            box-shadow: var(--shadow);
+            border: 1px solid #e2e8f0;
+        }
+
+        .chat-header { background: var(--primary); color: white; padding: 20px 30px; display: flex; justify-content: space-between; align-items: center; }
+
+        #chat-container { height: 450px; overflow-y: auto; padding: 30px; display: flex; flex-direction: column; gap: 25px; scroll-behavior: smooth; }
+
+        .msg { max-width: 80%; padding: 18px 25px; border-radius: 20px; font-size: 1.05rem; position: relative; }
+        .ai-msg { background: white; align-self: flex-start; box-shadow: 0 4px 10px rgba(0,0,0,0.03); border-bottom-left-radius: 2px; }
+        .user-msg { background: var(--primary); color: white; align-self: flex-end; border-bottom-right-radius: 2px; }
+
+        /* Direct Call Card */
+        .biz-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            margin-top: 15px;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .biz-info h4 { font-size: 1.1rem; color: var(--text-main); margin-bottom: 4px; }
+        .biz-info p { font-size: 0.9rem; color: var(--text-light); }
+
+        .call-btn {
+            background: #16a34a;
+            color: white !important;
+            padding: 14px 28px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: 0.3s;
+            box-shadow: 0 6px 20px rgba(22, 163, 74, 0.25);
+        }
+
+        .call-btn:hover { background: #15803d; transform: scale(1.05); }
+
+        /* Footer */
+        footer {
+            background: var(--footer-bg);
+            color: #94a3b8;
+            padding: 80px 5% 40px;
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .footer-logo h2 { color: white; margin-bottom: 20px; font-size: 1.8rem; }
+        .footer-col h4 { color: white; margin-bottom: 25px; font-size: 1.1rem; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 12px; }
+        .footer-col ul li a { color: inherit; text-decoration: none; transition: 0.3s; }
+        .footer-col ul li a:hover { color: var(--primary); padding-left: 5px; }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+        }
+
+        .social-links { display: flex; gap: 20px; }
+        .social-links a { color: white; font-size: 1.2rem; }
+
+        @media (max-width: 992px) {
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .hero h2 { font-size: 2.2rem; }
+            .categories-container { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+            .footer-bottom { flex-direction: column; gap: 20px; text-align: center; }
+            .msg { max-width: 90%; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo-section">
+        <h1><i class="fa-solid fa-location-dot"></i> MBEYA DIRECTORY</h1>
+    </div>
+    <div class="nav-links">
+        <a href="/register.html" style="color: var(--text-main); font-weight:600; margin-left: 20px;">Jiunge Kama Pro</a>
+        <a href="/admin" style="background: var(--primary); color: white; padding: 10px 22px; border-radius: 30px; font-weight:700; margin-left: 20px;">Admin Panel</a>
+    </div>
+</header>
+
+<section class="hero">
+    <h2>Huduma Bora Mkoani Mbeya</h2>
+    <p>Tumia akili mnemba (AI) kupata mawasiliano ya mafundi, hoteli, na wataalamu waliothibitishwa kwa sekunde moja.</p>
+    <div class="search-container">
+        <input type="text" id="user-input" placeholder="Je, unatafuta nini leo? (mf: Fundi simu iyunga au Gereji)">
+        <button class="search-btn" onclick="sendMessage()">Tafuta Sasa</button>
+    </div>
+</section>
+
+<h3 class="section-title">Gundua Huduma Maarufu</h3>
+<div class="categories-container">
+    <div class="cat-card" onclick="quickSearch('Hoteli bora Mbeya')">
+        <i class="fa-solid fa-hotel"></i>
+        <span>Hoteli & Malazi</span>
+    </div>
+    <div class="cat-card" onclick="quickSearch('Fundi gereji wa magari')">
+        <i class="fa-solid fa-car-repair"></i>
+        <span>Gereji za Magari</span>
+    </div>
+    <div class="cat-card" onclick="quickSearch('Hospitali na kliniki')">
+        <i class="fa-solid fa-user-doctor"></i>
+        <span>Huduma za Afya</span>
+    </div>
+    <div class="cat-card" onclick="quickSearch('Mafundi ujenzi na mafundi bomba')">
+        <i class="fa-solid fa-hammer"></i>
+        <span>Mafundi Ujenzi</span>
+    </div>
+    <div class="cat-card" onclick="quickSearch('Shule, vyuo na madrasa')">
+        <i class="fa-solid fa-graduation-cap"></i>
+        <span>Elimu & Vyuo</span>
+    </div>
+    <div class="cat-card" onclick="quickSearch('Migahawa na vyakula vya asili')">
+        <i class="fa-solid fa-bowl-food"></i>
+        <span>Chakula & Migahawa</span>
+    </div>
+</div>
+
+<section id="ads-section-wrapper" style="background-color: var(--secondary-bg); padding: 60px 0;">
+    <h3 class="section-title" style="margin-top: 0;"><i class="fa-solid fa-star" style="color: var(--accent);"></i> Matangazo Maalum</h3>
+    <div class="ads-section">
+        <div class="ads-grid" id="ads-display-area">
+            <div style="grid-column: 1/-1; text-align: center; color: var(--text-light);">Inapakia matangazo...</div>
+        </div>
+    </div>
+</section>
+
+<div class="chat-section" id="interaction-area">
+    <div class="chat-header">
+        <span><i class="fa-solid fa-robot"></i> Msaidizi wa AI (Mbeya Verified)</span>
+        <span style="cursor:pointer" onclick="document.getElementById('interaction-area').style.display='none'"><i class="fa-solid fa-xmark"></i> Funga</span>
+    </div>
+    <div id="chat-container"></div>
+    <div id="typing-indicator" style="display:none; padding: 20px 30px; color: var(--text-light); font-weight: 600;">
+        <i class="fa-solid fa-spinner fa-spin"></i> Inatafuta mafundi bora Mbeya...
+    </div>
+</div>
+
+<footer>
+    <div class="footer-grid">
+        <div class="footer-logo">
+            <h2>MBEYA DIRECTORY</h2>
+            <p>Sisi ni daraja kati yako na watoa huduma bora mkoani Mbeya. Tunatumia teknolojia ya AI kurahisisha maisha yako kila siku.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Kurasa</h4>
+            <ul>
+                <li><a href="#">Nyumbani</a></li>
+                <li><a href="#">Kuhusu Sisi</a></li>
+                <li><a href="/register.html">Jiunge Leo</a></li>
+                <li><a href="/admin">Sehemu ya Mafundi</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Msaada</h4>
+            <ul>
+                <li><a href="#">Maswali ya Mara kwa Mara</a></li>
+                <li><a href="#">Vigezo na Masharti</a></li>
+                <li><a href="#">Sera ya Faragha</a></li>
+                <li><a href="#">Wasiliana Nasi</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Tufuate</h4>
+            <div class="social-links">
+                <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 Mbeya Smart Directory. Haki zote zimehifadhiwa.</p>
+        <p>Designed with <i class="fa-solid fa-heart" style="color:red"></i> for Mbeya City</p>
+    </div>
+</footer>
+
+<script>
+    const chatContainer = document.getElementById('chat-container');
+    const userInput = document.getElementById('user-input');
+    const interactionArea = document.getElementById('interaction-area');
+    const typing = document.getElementById('typing-indicator');
+
+    // MODIFICATION: Fetch Ads Logic
+    async function fetchAds() {
+        try {
+            const res = await fetch('/api/ads');
+            const ads = await res.json();
+            const adsArea = document.getElementById('ads-display-area');
+            
+            if(ads.length === 0) {
+                adsArea.innerHTML = `<p style="grid-column:1/-1; text-align:center; color:var(--text-light)">Hakuna matangazo mapya kwa sasa.</p>`;
+                return;
+            }
+
+            adsArea.innerHTML = ads.map(ad => `
+                <div class="ad-card">
+                    ${ad.file_type === 'image' 
+                        ? `<img src="${ad.file_path}" class="ad-media" alt="Tangazo">` 
+                        : `<video src="${ad.file_path}" class="ad-media" autoplay muted loop></video>`
+                    }
+                    <div class="ad-content">
+                        <span class="ad-tag">Verified Business</span>
+                        <h4 class="ad-title">${ad.title}</h4>
+                        <a href="https://${ad.link || '#'}" target="_blank" class="ad-btn">
+                            <i class="fa-brands fa-whatsapp"></i> Chat Sasa
+                        </a>
+                    </div>
+                </div>
+            `).join('');
+        } catch (e) {
+            console.error("Ads error:", e);
+        }
+    }
+
+    // Load ads on start
+    fetchAds();
+
+    function quickSearch(text) {
+        userInput.value = text;
+        sendMessage();
+    }
+
+    async function sendMessage() {
+        const text = userInput.value.trim();
+        if(!text) return;
+
+        interactionArea.style.display = 'block';
+        interactionArea.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+        addMessage(text, 'user-msg');
+        userInput.value = '';
+        typing.style.display = 'block';
+
+        try {
+            const res = await fetch('/ask', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ question: text })
+            });
+            const data = await res.json();
+            typing.style.display = 'none';
+            addMessage(data.answer, 'ai-msg');
+        } catch (e) {
+            typing.style.display = 'none';
+            addMessage("Samahani, kuna tatizo kidogo la kiufundi. Tafadhali jaribu tena baada ya muda mfupi.", 'ai-msg');
+        }
+    }
+
+    function addMessage(text, type) {
+        const div = document.createElement('div');
+        div.className = `msg ${type}`;
+        
+        const phoneRegex = /(\d{10,13})/;
+        const hasPhone = text.match(phoneRegex);
+
+        if(hasPhone && type === 'ai-msg') {
+            const phone = hasPhone[0];
+            const formattedText = text.replace(/\n/g, '<br>');
+            
+            div.innerHTML = `<div>${formattedText}</div>` + 
+                `<div class="biz-card">
+                    <div class="biz-info">
+                        <h4>Mwasiliane Moja kwa Moja</h4>
+                        <p><i class="fa-solid fa-circle-check" style="color:#16a34a"></i> Mbeya Verified Provider</p>
+                    </div>
+                    <a href="tel:${phone}" class="call-btn">
+                        <i class="fa-solid fa-phone-flip"></i> PIGA: ${phone}
+                    </a>
+                </div>`;
+        } else {
+            div.innerHTML = text.replace(/\n/g, '<br>');
+        }
+
+        chatContainer.appendChild(div);
+        chatContainer.scrollTop = chatContainer.scrollHeight;
+    }
+
+    userInput.addEventListener("keypress", (event) => {
+        if (event.key === "Enter") {
+            sendMessage();
+        }
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jiunge | Mbeya Business Directory</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .input-group:focus-within label {
+            color: #10b981;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+
+    <div class="w-full max-w-xl animate__animated animate__fadeInUp">
+        <div class="text-center mb-8">
+            <div class="inline-flex items-center justify-center w-16 h-16 bg-emerald-600 rounded-2xl shadow-lg shadow-emerald-200 mb-4">
+                <i class="fa-solid fa-users text-white text-2xl"></i>
+            </div>
+            <h1 class="text-3xl font-extrabold text-slate-800 tracking-tight">Tengeneza Akaunti</h1>
+            <p class="text-slate-500 mt-2">Kuwa sehemu ya mtandao mkubwa wa kibiashara Mbeya</p>
+        </div>
+
+        <div class="glass-card p-8 md:p-10 rounded-3xl shadow-2xl overflow-hidden relative">
+            <div class="absolute top-0 left-0 w-full h-2 bg-emerald-600"></div>
+            
+            <form id="register-form" class="space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="input-group">
+                        <label class="block text-sm font-semibold text-slate-700 mb-2 transition-all">Jina Kamili</label>
+                        <div class="relative">
+                            <i class="fa-regular fa-user absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                            <input type="text" id="reg-name" required 
+                                class="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all"
+                                placeholder="Mtumishi Juma">
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="block text-sm font-semibold text-slate-700 mb-2 transition-all">Eneo Unapoishi</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-location-dot absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                            <input type="text" id="reg-location" required 
+                                class="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all"
+                                placeholder="mf: Uyole, Mbeya">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label class="block text-sm font-semibold text-slate-700 mb-2">Barua Pepe (Email)</label>
+                    <div class="relative">
+                        <i class="fa-regular fa-envelope absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                        <input type="email" id="reg-email" required 
+                            class="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all"
+                            placeholder="jina@email.com">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label class="block text-sm font-semibold text-slate-700 mb-2">Namba ya Simu</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-phone absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                        <input type="tel" id="reg-phone" required 
+                            class="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all"
+                            placeholder="07XXXXXXXX">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label class="block text-sm font-semibold text-slate-700 mb-2">Nenosiri (Password)</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-lock absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                        <input type="password" id="reg-password" required 
+                            class="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all"
+                            placeholder="••••••••">
+                    </div>
+                </div>
+
+                <button type="submit" id="reg-btn"
+                    class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-4 rounded-xl transition-all shadow-lg shadow-emerald-200 flex items-center justify-center gap-2 group">
+                    <span>JIUNGE SASA</span>
+                    <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                </button>
+            </form>
+
+            <div class="mt-8 pt-6 border-t border-slate-100 text-center">
+                <p class="text-slate-500 text-sm">Umeshajiunga? <a href="/" class="text-emerald-600 font-bold hover:underline">Rudi Nyumbani</a></p>
+            </div>
+        </div>
+
+        <p class="text-center text-slate-400 text-xs mt-8">© 2026 Mbeya Business Directory. Haki zote zimehifadhiwa.</p>
+    </div>
+
+    <div id="toast" class="fixed bottom-10 left-1/2 -translate-x-1/2 px-6 py-3 rounded-full bg-slate-800 text-white text-sm font-medium shadow-2xl hidden animate__animated animate__fadeInUp">
+        <span id="toast-msg"></span>
+    </div>
+
+    <script>
+        const form = document.getElementById('register-form');
+        const toast = document.getElementById('toast');
+        const toastMsg = document.getElementById('toast-msg');
+
+        function showToast(msg, isError = false) {
+            toastMsg.innerText = msg;
+            toast.classList.remove('hidden', 'bg-red-500', 'bg-emerald-600');
+            toast.classList.add(isError ? 'bg-red-500' : 'bg-emerald-600');
+            setTimeout(() => toast.classList.add('hidden'), 4000);
+        }
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('reg-btn');
+            
+            // Loading state
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-circle-notch animate-spin"></i> Inatuma...';
+
+            const payload = {
+                name: document.getElementById('reg-name').value,
+                location: document.getElementById('reg-location').value,
+                email: document.getElementById('reg-email').value,
+                phone: document.getElementById('reg-phone').value,
+                password: document.getElementById('reg-password').value
+            };
+
+            try {
+                const res = await fetch('/api/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const data = await res.json();
+
+                if(res.ok) {
+                    showToast("Hongera! Umejiunga kikamilifu.");
+                    form.reset();
+                    setTimeout(() => window.location.href = "/", 2000);
+                } else {
+                    showToast(data.error || "Kuna hitilafu imetokea", true);
+                }
+            } catch (err) {
+                showToast("Server haipatikani kwa sasa", true);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<span>JIUNGE SASA</span> <i class="fa-solid fa-arrow-right"></i>';
+            }
+        });
+    </script>
+</body>
+</html>
